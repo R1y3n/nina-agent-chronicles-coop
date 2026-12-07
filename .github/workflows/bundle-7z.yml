@@ -8,18 +8,19 @@ on:
     path-ignore:
       - "**.7z"
       - ".github/workflows/**"
-    permission:
-      contents: write
 
-    jobs:
-      bundle-and-push:
-        runs-on: ubuntu-latest
-        steps:
-          - name: Checkout Repo
-            uses: actions/checkout@v4
+permission:
+  contents: write
 
-          - name: Install p7zip
-            run: sudo apt-get update && sudo apt-get install -y p7zip-full
+jobs:
+  bundle-and-push:
+  runs-on: ubuntu-latest
+  steps:
+    - name: Checkout Repo
+      uses: actions/checkout@v4
+
+    - name: Install p7zip
+      run: sudo apt-get update && sudo apt-get install -y p7zip-full
 
           - name: package the repo
             run: |
