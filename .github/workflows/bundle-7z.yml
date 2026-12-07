@@ -39,8 +39,6 @@ jobs:
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "chore: add 7z bundle for ${GITHUB_SHA::7} [skip ci]"
-          git push
 
       - name: publish as release
         uses: softprops/actioen-gh-release@v3
