@@ -15,10 +15,10 @@
 * only local (same network) playing is supported.
 * render upgraded to DirectX9
 ### How to run
-**1)** Patch all the .REZ files with the OBJECT.lto & CSHELL.DLL given in this repo.
-**2)** Patch lithtech.exe and d3d.ren.
-**3)** Run the host shell script (translate it to windows) on the host machine. (the host machine is the one who initiate & holds the save game)
-**4)** Run the client shell script on the client machine with its local ip addr. Or same machine using the loopback addr (127.0.0.1)
+* **1)** Patch all the .REZ files with the OBJECT.lto & CSHELL.DLL given in this repo.
+* **2)** Patch lithtech.exe and d3d.ren.
+* **3)** Run the host shell script (translate it to windows) on the host machine. (the host machine is the one who initiate & holds the save game)
+* **4)** Run the client shell script on the client machine with its local ip addr. Or same machine using the loopback addr (127.0.0.1)
 
 <p align="center"><img src="assets/sample.png" alt="Nina CO-OP"></p>
 
