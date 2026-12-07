@@ -1,0 +1,42 @@
+name: bundle repo in a 7z archive
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    path-ignore:
+      - "**.7z"
+      - ".github/workflows/**"
+    permission:
+      contents: write
+
+    jobs:
+      bundle-and-push:
+        runs-on: ubuntu-latest
+        steps:
+          - name: Checkout Repo
+            uses: actions/checkout@v4
+
+          - name: Install p7zip
+            run: sudo apt-get update && sudo apt-get install -y p7zip-full
+
+          - name: package the repo
+            run: |
+              ARCHIVE_NAME="bundle-${GITHUB_SHA::7}.7z"
+              7z a -t7z -mx9 "$ARCHIVE_NAME" . \
+                -xr!.git \
+                -xr!.github \
+                -xr!*.7z
+
+          - name: commit & push the arch
+            run: |
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git add *.7z
+              if git diff --staged --quiet; then
+                echo "No changes to commit."
+                exit 0
+              fi
+              git commit -m "chore: add 7z bundle for ${GITHUB_SHA::7} [skip ci]"
+              git push
