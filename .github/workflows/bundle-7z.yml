@@ -44,6 +44,7 @@ jobs:
         uses: softprops/actioen-gh-release@v3
         with:
           tag_name: ${{ env.TAG_NAME }}
-          name: "Release ${{ env.TAG_NAME }}
+          name: "Release ${{ env.TAG_NAME }}"
+          files: ${{ env.ARCHIVE_NAME }}
           generate_release_notes: true
           fail_on_unmatched_files: true
