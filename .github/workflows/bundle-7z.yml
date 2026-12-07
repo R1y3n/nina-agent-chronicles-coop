@@ -24,23 +24,19 @@ jobs:
 
       - name: package the repo
         run: |
+          SHORT_SHA="${GITHUB_SHA::7}"
           ARCHIVE_NAME="bundle-${GITHUB_SHA::7}.7z"
+          TAG_NAME="build-${SHORT_SHA}-${GITHUB_RUN_NUMBER}"
+
           7z a -t7z -mx9 "$ARCHIVE_NAME" . \
             -xr!.git \
             -xr!.github \
             -xr!*.7z
 
-      - name: commit & push the arch
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add *.7z
-          if git diff --staged --quiet; then
-            echo "No changes to commit."
-            exit 0
-          fi
+          echo "ARCHIVE_NAME=$ARCHIVE_NAME" >> "$GITHUB_ENV"
+          echo "TAG_NAME=$TAG_NAME" >> "$GITHUB_ENV"
 
-      - name: publish as release
+      - name: Release publishing
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ env.TAG_NAME }}
